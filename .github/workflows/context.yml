@@ -34,16 +34,15 @@ jobs:
           git -C byrne-latex checkout --detach FETCH_HEAD
           cp byrne-latex/byrne.sty byrne-latex/byrne.mp .
 
-      - name: Build English pdf
-        run: lualatex -interaction=nonstopmode -halt-on-error byrne-en-latex.tex && lualatex -interaction=nonstopmode -halt-on-error byrne-en-latex.tex
-
-      - name: Build Brazilian Portuguese pdf
-        run: lualatex -interaction=nonstopmode -halt-on-error byrne-pt-br-latex.tex && lualatex -interaction=nonstopmode -halt-on-error byrne-pt-br-latex.tex
-
-      - name: Build Russian pdf
-        run: lualatex -interaction=nonstopmode -halt-on-error byrne-ru-latex.tex && lualatex -interaction=nonstopmode -halt-on-error byrne-ru-latex.tex
+      - name: Build PDFs with stable references
+        run: |
+          mkdir -p build/lettrines
+          latexmk -norc -lualatex -interaction=nonstopmode -halt-on-error \
+            -outdir=build -e '$max_repeat = 8;' \
+            byrne-en-latex.tex byrne-pt-br-latex.tex byrne-ru-latex.tex
 
       - uses: actions/upload-artifact@v4
         with:
           name: pdfs
-          path: byrne*latex.pdf
+          path: build/byrne*latex.pdf
+          if-no-files-found: error

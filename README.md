@@ -45,14 +45,17 @@ Check out that branch to read or build the translation; `master` does not yet
 include it. Translation decisions and the correction status are documented in
 [`docs/translation-audit-report-pt-br.md`](docs/translation-audit-report-pt-br.md).
 
-To build an edition, run LuaLaTeX twice within the book directory:
+To build an edition, run `latexmk` with LuaLaTeX within the book directory:
 
 ```sh
-lualatex -interaction=nonstopmode -halt-on-error byrne-pt-br-latex.tex
-lualatex -interaction=nonstopmode -halt-on-error byrne-pt-br-latex.tex
+mkdir -p build/lettrines
+latexmk -norc -lualatex -interaction=nonstopmode -halt-on-error \
+  -outdir=build -e '$max_repeat = 8;' byrne-pt-br-latex.tex
 ```
 
-Use `byrne-en-latex.tex` or `byrne-ru-latex.tex` for the other editions.
+The PDF and auxiliary files are written to `build/`. Latexmk reruns LuaLaTeX
+until the references settle and reports a build failure if it needs more than
+eight runs. Use `byrne-en-latex.tex` or `byrne-ru-latex.tex` for the other editions.
 Install the `byrne` package and the packages loaded by `byrnebook.cls` (including
 `babel-portuges` for PT-BR). The CI workflow downloads the Byrne library used
 for the build and publishes the three PDFs as artifacts. To generate the
