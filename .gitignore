@@ -2,6 +2,7 @@
 *.mpx
 *.pdf
 referencegraph.txt
+/build/
 
 # ConTeXt build files
 byrne_context.log
