@@ -61,5 +61,22 @@ Install the `byrne` package and the packages loaded by `byrnebook.cls` (includin
 for the build and publishes the three PDFs as artifacts. To generate the
 initials run `mpost lettrines.mp` within the `lettrines/` directory.
 
+### Check the Portuguese diagrams
+
+After the build above, keep the PDF and its matching auxiliary file together.
+Run this optional check with [uv](https://docs.astral.sh/uv/):
+
+```sh
+uv run --with pymupdf==1.27.2.3 python scripts/check-figures.py build/byrne-pt-br-latex.pdf
+```
+
+It checks vector path bounds against the sheet on every page. For VI.XXXI
+and VI.XXXII it also looks for a full-width diagram in the outer margin,
+using the proposition labels rather than fixed page numbers. Inspect those
+two pages visually for internal clipping and overlap. With the pinned Byrne
+library and a stable build, the diagrams are fully visible on the left of
+page 262 and the right of page 263. If reporting a different result, include
+the PDF, the library revision and the final build log.
+
 See releases for prepared .pdfs (at the moment it's an older ConTeXt 
 version). See Actions for fresher pdfs (unless they are expired).
