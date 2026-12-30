@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     container: texlive/texlive:latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # Runs a single command using the runners shell
       - name: Build lettrines
@@ -35,7 +35,7 @@ jobs:
       - name: Build Russian pdf
         run: lualatex -interaction=nonstopmode byrne-ru-latex.tex && lualatex -interaction=nonstopmode byrne-ru-latex.tex
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: pdfs
           path: byrne*latex.pdf
